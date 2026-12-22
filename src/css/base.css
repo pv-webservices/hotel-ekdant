@@ -1,0 +1,105 @@
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 16px);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+html.is-locked { overflow: hidden; }
+body {
+  margin: 0;
+  font: 400 var(--text)/1.550 var(--body);
+  color: var(--ink);
+  background: var(--ivory);
+  overflow-x: clip;
+  padding-bottom: calc(var(--callbar) + env(safe-area-inset-bottom));
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.120;
+  text-wrap: balance;
+}
+h1 { font-size: var(--h1); line-height: 1.060; }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); line-height: 1.200; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+address { font-style: normal; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; box-shadow: 0 0 0 3px var(--maroon); }
+
+.nowrap { white-space: nowrap; }
+.sprite { position: absolute; }
+.icon { width: 1.250em; height: 1.250em; flex: none; display: block; }
+.skip {
+  position: fixed; left: 12px; top: -80px; z-index: 60;
+  padding: 12px 18px; background: var(--marigold); color: var(--ink);
+}
+.skip:focus { top: 12px; }
+
+/* Buttons: colour fills in from the left, icon nudges */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 54px; padding: 12px 24px;
+  border: 1.5px solid var(--btn-edge, var(--btn-bg)); border-radius: var(--radius);
+  background: var(--btn-bg); color: var(--btn-text);
+  font-weight: 600; line-height: 1.350; text-decoration: none; white-space: nowrap;
+  transition: color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
+}
+.btn::before {
+  content: ''; position: absolute; inset: -2px; z-index: -1;
+  background: var(--btn-fill);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .450s var(--ease);
+}
+.btn .icon { transition: transform .3s var(--ease); }
+.btn:active { transform: scale(.98); }
+.btn--crimson { --btn-bg: var(--crimson); --btn-text: var(--white); --btn-fill: var(--maroon); }
+.btn--gold { --btn-bg: var(--gold); --btn-text: var(--ink); --btn-fill: var(--ivory); background-image: var(--gold-leaf); }
+.btn--line { --btn-bg: transparent; --btn-edge: var(--gold); --btn-text: var(--gold-light); --btn-fill: var(--gold-light); }
+@media (hover: hover) {
+  .btn:hover::before { transform: scaleX(1); transform-origin: left; }
+  .btn:hover .icon { transform: translateX(-3px); }
+  .btn--line:hover { color: var(--maroon); border-color: var(--gold-light); }
+}
+.text-link {
+  padding: 0; border: 0; background: none;
+  font-weight: 600; color: inherit; line-height: 1.500;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+  transition: text-underline-offset .250s var(--ease);
+}
+@media (hover: hover) { .text-link:hover { text-underline-offset: 8px; } }
+
+/* The lotus divider from the business card */
+.lotus { display: block; width: 220px; height: 32px; color: var(--gold); }
+
+/* A row of scalloped arches hanging from the edge of a dark section, like the façade */
+.scallop::after, .walk::after, .name::after, .hero::after {
+  content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: calc(100% - 1px); height: 20px;
+  background: var(--maroon); pointer-events: none;
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M0 0H60V20Q59 15 55 14 54 8 47 8 42 2 36 4 32 3 30 0 28 3 24 4 18 2 13 8 6 8 5 14 1 15 0 20Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--tile) 50% 0 / 60px 20px repeat-x; mask: var(--tile) 50% 0 / 60px 20px repeat-x;
+}
+
+/* Photos open like a curtain */
+.js [data-curtain] { clip-path: inset(0 0 100% 0); }
+.js [data-curtain].is-seen { clip-path: inset(0); transition: clip-path 1.100s var(--ease); }
+
+/* Scroll reveal, only when scripts run */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); }
+.js [data-reveal].is-seen { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .js [data-curtain] { clip-path: none; }
+}

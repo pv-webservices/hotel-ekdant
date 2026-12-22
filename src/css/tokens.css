@@ -1,0 +1,58 @@
+@font-face {
+  font-family: 'Rozha One';
+  src: url('@fontsource/rozha-one/files/rozha-one-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026;
+}
+@font-face {
+  font-family: 'Rozha One';
+  src: url('@fontsource/rozha-one/files/rozha-one-devanagari-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  /* Crimson and marigold are sampled from the logo; maroon is from the business card */
+  --crimson: #a00000;
+  --crimson-dark: #780000;
+  --marigold: #f7bc00;
+  --marigold-light: #ffd552;
+  --maroon: #3f0306;
+  --maroon-light: #5a080c;
+  --ink: #1f1111;
+  --ink-soft: #5d4a48;
+  --beige: #f3e6cf;
+  --ivory: #fbf5ea;
+  --line: #dfcfb2;
+  /* Antique gold from the façade and the business card */
+  --gold: #d6a03c;
+  --gold-light: #f5d992;
+  --gold-deep: #94651a;
+  --gold-leaf: linear-gradient(100deg, #e3ae3f, #f8e2a6 48%, #d99f2e);
+  --silk: var(--maroon) url('/src/assets/img/silk-1000.webp') 50% 0 / 760px auto;
+  --white: #fff;
+  --blush: #f6dfd6;
+  --whatsapp: #1fa855;
+
+  --display: 'Rozha One', 'Noto Serif', Georgia, serif;
+  --body: 'Anek Latin', 'Noto Sans', 'Segoe UI', sans-serif;
+
+  --h1: clamp(2.7rem, 1.5rem + 4.500vw, 5.900rem);
+  --h2: clamp(2.150rem, 1.450rem + 2.700vw, 4rem);
+  --h3: clamp(1.500rem, 1.300rem + .7vw, 2rem);
+  --text: clamp(1.090rem, 1.040rem + .2vw, 1.250rem);
+
+  --gutter: clamp(1.250rem, 5.500vw, 6.500rem);
+  --section: clamp(4.250rem, 8vw, 8rem);
+  --radius: 6px;
+  --header: 72px;
+  --callbar: 62px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+@media (min-width: 900px) { :root { --header: 88px; --callbar: 0px; } }

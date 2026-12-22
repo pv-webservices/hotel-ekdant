@@ -1,0 +1,89 @@
+.book { position: relative; z-index: 5; }
+.book { margin: -52px 14px 0; }
+.book__form {
+  position: relative;
+  display: grid; gap: 14px 12px; grid-template-columns: 1fr 1fr;
+  padding: 32px 22px 28px; border-radius: var(--radius);
+  background: var(--ivory);
+  box-shadow: 0 26px 60px rgb(74 5 8 / .28);
+}
+/* Double gold rule, as on the business card */
+.book__form::before { content: ''; position: absolute; inset: 7px; border: 1.5px solid var(--gold); border-radius: 3px; pointer-events: none; }
+.book h2 { grid-column: 1 / -1; color: var(--crimson); font-size: clamp(1.700rem, 1.500rem + .8vw, 2.100rem); }
+.field { position: relative; min-width: 0; }
+.field label { display: block; margin-bottom: 5px; font-size: 1rem; font-weight: 600; line-height: 1.400; }
+.field__control {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; height: 54px; padding: 0 14px;
+  border: 1.5px solid var(--line); border-radius: var(--radius);
+  background: var(--white); color: var(--ink);
+  font-size: 1.060rem; line-height: 1.400; text-align: left;
+  appearance: none; -webkit-appearance: none;
+  transition: border-color .2s;
+}
+.field__control:hover { border-color: var(--maroon); }
+.field__control[aria-invalid='true'] { border-color: var(--crimson); box-shadow: 0 0 0 2px var(--crimson); }
+input.field__control::-webkit-date-and-time-value { text-align: left; }
+/* Themed calendar icon; the native one is stretched over the field so a tap anywhere opens it */
+@supports selector(::-webkit-calendar-picker-indicator) {
+  input.field__control {
+    position: relative; padding-right: 38px;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a00000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v14H4zM4 10.500h16M8 3.500v4M16 3.500v4'/%3E%3C/svg%3E") right 12px center / 20px no-repeat;
+  }
+  input.field__control::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+}
+
+.select__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select__button .icon { width: 20px; height: 20px; color: var(--crimson); transition: transform .250s var(--ease); }
+.select__button[aria-expanded='true'] .icon { transform: rotate(180deg); }
+.select__list {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px);
+  min-width: 200px; max-height: 320px; overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px; border-radius: var(--radius);
+  background: var(--maroon); color: var(--white);
+  box-shadow: 0 18px 40px rgb(31 17 17 / .28);
+  transform-origin: top; animation: unfold .220s var(--ease);
+}
+.select__list--up { top: auto; bottom: calc(100% - 22px); transform-origin: bottom; }
+.field--right .select__list { left: auto; min-width: max(100%, 200px); }
+@keyframes unfold { from { opacity: 0; transform: scaleY(.92); } }
+.select__option {
+  display: flex; align-items: center; min-height: 48px; padding: 8px 14px;
+  border-radius: 4px; line-height: 1.400; cursor: pointer;
+}
+.select__option.is-active { background: var(--crimson); }
+.select__option[aria-selected='true'] { color: var(--gold-light); font-weight: 600; }
+
+.book__send { grid-column: 1 / -1; }
+.book__error { grid-column: 1 / -1; font-weight: 600; color: var(--crimson-dark); }
+.book__error:empty { display: none; }
+.book__note { grid-column: 1 / -1; font-size: 1rem; }
+
+/* Phones: guests and room get a full row each, so long room names are never cut */
+@media (max-width: 480px) { .field:has(select) { grid-column: 1 / -1; } }
+@media (max-width: 355px) { .book__form { grid-template-columns: 1fr; } }
+@media (min-width: 900px) {
+  /* Sits wholly below the banner, clear of the scalloped trim, so it never covers a photo */
+  .book { margin: 36px var(--gutter) 0; }
+  .book__form {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.300fr) auto; align-items: end; gap: 10px 16px;
+    padding: 24px 32px 20px;
+  }
+  .book h2 { grid-column: auto; max-width: 6.500em; padding-right: 12px; line-height: 1.100; }
+  .book__send { grid-column: auto; }
+}
+@media (min-width: 900px) and (max-width: 1270px) {
+  .book__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.300fr); }
+  .book h2 { grid-column: 1 / -1; max-width: none; }
+  .book__send { grid-column: 1 / -1; }
+}
+@media (min-width: 1271px) and (max-width: 1400px) {
+  .book__form { column-gap: 11px; padding-inline: 24px; }
+  .book h2 { font-size: 1.700rem; padding-right: 4px; }
+  .book__send { padding-inline: 16px; }
+}
+/* Narrow phones: give the date every pixel it needs beside its icon */
+@media (max-width: 389px) {
+  .book__form { column-gap: 8px; padding-inline: 18px; }
+  .book input.field__control { padding: 0 32px 0 10px; background-position: right 8px center; }
+}

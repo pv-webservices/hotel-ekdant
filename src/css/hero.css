@@ -1,0 +1,69 @@
+.hero { position: relative; background: var(--silk); color: var(--white); }
+.hero__media { position: relative; overflow: hidden; background: var(--maroon-light); }
+.hero__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.200s ease, visibility 0s 1.200s; }
+.hero__slide.is-on { opacity: 1; visibility: visible; transition: opacity 1.200s ease; z-index: 1; }
+.hero__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 60%; }
+.hero__slide:nth-child(2) img { object-position: 60% 100%; }
+.hero__slide.is-on img { animation: drift-in 9s ease-out both; }
+@keyframes drift-in { from { transform: scale(1.090); } to { transform: scale(1); } }
+
+.hero__slides { position: absolute; inset: 0; overflow: hidden; }
+/* The carved gateway frames the slides, bleeding a hair past the edges. One file is drawn for
+   wide banners and one for phones, so the flowers never stretch. */
+.hero__arch {
+  position: absolute; z-index: 2; top: -1%; left: -.5%; width: 101%; max-width: none; height: auto; min-height: 102%;
+  pointer-events: none; filter: drop-shadow(0 4px 10px rgb(20 2 3 / .5));
+}
+
+.hero__text { position: relative; padding: 26px var(--gutter) 84px; display: grid; gap: 14px; }
+.hero h1 em { font-style: normal; color: var(--gold-light); }
+.hero__text p { color: var(--blush); max-width: 34em; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.hero__text > * { animation: rise .7s var(--ease) both; }
+.hero__text > :nth-child(1) { animation-delay: .100s; }
+.hero__text > :nth-child(2) { animation-delay: .200s; }
+.hero__text > :nth-child(3) { animation-delay: .300s; }
+.hero__text > :nth-child(4) { animation-delay: .400s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.hero__tabs { display: flex; align-items: stretch; gap: 14px; margin-top: 8px; }
+.hero__tabs button {
+  position: relative; min-height: 44px; padding: 10px 0 6px; border: 0; background: none;
+  color: var(--blush); font-size: 1rem; line-height: 1.400; text-align: left; white-space: nowrap;
+}
+.hero__tabs [data-slide] { flex: 1; border-top: 2px solid rgb(245 217 146 / .28); }
+.hero__tabs [data-slide]::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 2px;
+  background: var(--gold-light); transform: scaleX(0); transform-origin: left;
+}
+.hero__tabs [aria-pressed='true'] { color: var(--gold-light); font-weight: 600; }
+.hero__tabs [aria-pressed='true']::before { transform: none; }
+.hero.is-playing .hero__tabs [aria-pressed='true']::before { animation: fill 6s linear both; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero__tabs .hero__pause { display: grid; place-items: center; width: 44px; padding: 0; color: var(--gold); }
+
+@media (max-width: 899px) {
+  .hero__media { height: clamp(250px, max(38svh, 78vw), 640px); }
+  /* Slide buttons sit right under the picture they change */
+  .hero__text { padding-top: 14px; }
+  .hero__tabs { order: -1; margin: 0; }
+}
+@media (max-width: 480px) { .hero__actions .btn { flex: 1 1 auto; padding-inline: 16px; } }
+
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); min-height: clamp(500px, calc(100svh - var(--header) - 244px), 860px); }
+  .hero h1 { font-size: clamp(3.200rem, 4.650vw, 5.900rem); }
+  .hero__media { order: 2; }
+  .hero__text { align-content: center; gap: 20px; padding: 34px clamp(20px, 2.500vw, 56px) 34px var(--gutter); }
+}
+/* Short laptop screens: keep the booking panel in the first view */
+@media (min-width: 1271px) and (max-height: 820px) {
+  .hero { min-height: clamp(420px, calc(100svh - var(--header) - 244px), 860px); }
+  .hero h1 { font-size: clamp(2.900rem, 3.900vw, 4.200rem); }
+  .hero__text { gap: 12px; padding-block: 20px; }
+}
+/* Wide crops: keep both beds, and the whole hotel sign, inside the arch */
+@media (min-width: 1100px) {
+  .hero__slide:nth-child(2) img { object-position: 50% 80%; }
+  .hero__slide:nth-child(3) img { object-position: 50% 60%; }
+}

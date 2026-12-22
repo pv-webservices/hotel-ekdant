@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+*.log
+
+# Editor and assistant settings
+.claude/
+
+# Client's original photos and brochure: kept off the public repository.
+# The website uses the optimised copies in src/assets/img.
+/public/

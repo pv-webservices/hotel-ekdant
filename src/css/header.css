@@ -1,0 +1,48 @@
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px 14px;
+  min-height: 40px; padding: 0 var(--gutter);
+  background: var(--maroon); color: var(--gold-light);
+  font-size: clamp(.810rem, 3.550vw, .950rem); font-weight: 500;
+}
+.topbar a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; line-height: 1.400; text-decoration: none; white-space: nowrap; transition: color .250s; }
+.topbar a:hover { color: var(--white); }
+.topbar .icon { width: 16px; height: 16px; color: var(--gold); }
+.topbar__place { display: none !important; }
+@media (max-width: 480px) { .topbar { padding: 0 14px; } }
+@media (max-width: 345px) { .topbar .icon { display: none; } }
+@media (min-width: 900px) {
+  .topbar { justify-content: flex-start; gap: 32px; font-size: 1rem; }
+  .topbar__place { display: inline-flex !important; margin-left: auto; }
+}
+
+.header {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--header);
+  background: var(--beige);
+  border-bottom: 2px solid var(--gold);
+}
+.header__in {
+  height: 100%; padding: 0 var(--gutter);
+  display: flex; align-items: center; gap: clamp(20px, 2.600vw, 44px);
+}
+.header__logo { margin-right: auto; flex: none; }
+.header__logo img { width: auto; height: 48px; }
+.header__nav, .header__cta { display: none; }
+.header__menu {
+  display: grid; place-items: center; width: 48px; height: 48px; flex: none; padding: 0;
+  border: 0; border-radius: var(--radius); background: var(--crimson); color: var(--white);
+}
+.header__menu .icon { width: 26px; height: 26px; }
+
+@media (min-width: 900px) {
+  .header__logo img { height: 62px; }
+  .header__nav { display: flex; gap: clamp(20px, 2.600vw, 44px); }
+  .header__nav a {
+    padding: 10px 0; font-size: 1.120rem; font-weight: 500; line-height: 1.500; text-decoration: none; white-space: nowrap;
+    background: linear-gradient(var(--crimson), var(--crimson)) 0 calc(100% - 6px) / 0 2px no-repeat;
+    transition: background-size .350s var(--ease), color .250s;
+  }
+  .header__nav a:hover { background-size: 100% 2px; color: var(--crimson); }
+  .header__menu { display: none; }
+  .header__cta { display: inline-flex; min-height: 52px; padding-block: 10px; }
+}

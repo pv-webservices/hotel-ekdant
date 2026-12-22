@@ -1,0 +1,67 @@
+/* Desktop: floating WhatsApp button */
+.float-wa {
+  position: fixed; z-index: 25; right: 24px; bottom: 24px;
+  display: none; place-items: center; width: 62px; height: 62px;
+  border-radius: 50%; background: var(--whatsapp); color: var(--white);
+  box-shadow: 0 6px 20px rgb(31 17 17 / .3);
+  transition: transform .3s var(--ease);
+}
+.float-wa svg { display: block; width: 36px; height: 36px; }
+.float-wa:hover { transform: translateY(-4px); }
+
+/* Phones and tablets: call and WhatsApp bar along the bottom */
+.callbar {
+  position: fixed; z-index: 25; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr;
+  padding-bottom: env(safe-area-inset-bottom); background: var(--maroon);
+  border-top: 2px solid var(--gold);
+}
+.callbar a {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  height: calc(var(--callbar) - 2px); font-size: 1.150rem; font-weight: 600; line-height: 1.400; text-decoration: none; color: var(--white);
+}
+.callbar a:active { filter: brightness(.9); }
+.callbar .icon { width: 28px; height: 28px; }
+.callbar__call .icon { color: var(--gold-light); }
+.callbar__wa { background: #14803f; }
+@media (min-width: 900px) { .callbar { display: none; } .float-wa { display: grid; } }
+
+/* Drawer: a modal dialog, so it always sits above the page at any scroll position */
+.drawer {
+  position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0;
+  width: min(88vw, 400px); max-width: none; height: 100dvh; max-height: none;
+  border: 0; background: var(--silk); color: var(--white);
+  transform: translateX(100%); transition: transform .4s var(--ease);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.drawer.is-open { transform: none; }
+.drawer::backdrop { background: rgb(31 17 17 / .65); opacity: 0; transition: opacity .4s; }
+.drawer.is-open::backdrop { opacity: 1; }
+.drawer__in { min-height: 100%; display: flex; flex-direction: column; }
+.drawer__top { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--beige); border-bottom: 2px solid var(--gold); }
+.drawer__top img { width: auto; height: 48px; }
+.drawer__close { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius); background: var(--crimson); color: var(--white); }
+.drawer__close .icon { width: 24px; height: 24px; }
+.drawer__nav { padding: 14px 24px; }
+.drawer__nav a {
+  display: block; padding: 14px 0; border-bottom: 1px solid rgb(255 255 255 / .18);
+  font: 400 1.650rem/1.350 var(--display); text-decoration: none;
+}
+.drawer__nav a:active { color: var(--gold-light); }
+.drawer__contact { margin-top: auto; padding: 16px 24px calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 10px; }
+
+.zoom {
+  width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0;
+  border: 0; background: var(--ink); color: var(--white);
+}
+.zoom[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.zoom__img { width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 72px 0 0; }
+.zoom__caption { padding: 16px 150px 26px var(--gutter); min-height: 92px; line-height: 1.400; }
+.zoom__btn {
+  position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border: 0; border-radius: var(--radius); background: var(--maroon-light); color: var(--gold-light);
+}
+.zoom__btn .icon { width: 24px; height: 24px; }
+.zoom__btn--close { top: 14px; right: 16px; }
+.zoom__btn--prev { bottom: 20px; right: 76px; }
+.zoom__btn--next { bottom: 20px; right: 16px; }
+@media (min-width: 900px) { .zoom__img { padding: 24px 100px 0; } }
