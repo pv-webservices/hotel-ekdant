@@ -26,40 +26,31 @@
   <main id="main">
     <section class="hero" id="top" data-hero>
       <div class="hero__media">
-        <ul class="hero__slides">
-          <li class="hero__slide is-on">
-            <picture>
-              <source media="(min-width: 1100px)" srcset="/src/assets/img/hero-gate-wide-900.webp 900w, /src/assets/img/hero-gate-wide-1300.webp 1300w" sizes="57vw">
-              <img src="/src/assets/img/hero-gate-980.webp" srcset="/src/assets/img/hero-gate-640.webp 640w, /src/assets/img/hero-gate-980.webp 980w"
-              sizes="(min-width: 900px) 57vw, 100vw" width="980" height="1225" fetchpriority="high"
-              alt="Hotel Ekdant entrance: open iron gates, hanging flowers and a red carpet">
-            </picture>
-          </li>
-          <li class="hero__slide">
-            <picture>
-              <source media="(min-width: 1100px)" srcset="/src/assets/img/hero-family-wide-900.webp 900w, /src/assets/img/hero-family-wide-1300.webp 1300w" sizes="57vw">
-              <img src="/src/assets/img/hero-family-980.webp" srcset="/src/assets/img/hero-family-640.webp 640w, /src/assets/img/hero-family-980.webp 980w"
-              sizes="(min-width: 900px) 57vw, 100vw" width="1100" height="1233" loading="lazy" decoding="async"
-              alt="Family room with two double beds">
-            </picture>
-          </li>
-          <li class="hero__slide">
-            <picture>
-              <source media="(min-width: 1100px)" srcset="/src/assets/img/hero-evening-wide-900.webp 900w, /src/assets/img/hero-evening-wide-1300.webp 1300w" sizes="57vw">
-              <img src="/src/assets/img/hero-evening-980.webp" srcset="/src/assets/img/hero-evening-640.webp 640w, /src/assets/img/hero-evening-980.webp 980w"
-              sizes="(min-width: 900px) 57vw, 100vw" width="1000" height="1000" loading="lazy" decoding="async"
-              alt="The hotel’s golden façade lit up in the evening">
-            </picture>
-          </li>
-        </ul>
-        <picture>
-          <source media="(min-width: 1100px)" srcset="/src/assets/img/arch-desktop-900.webp 900w, /src/assets/img/arch-desktop-1536.webp 1536w" sizes="57vw">
-          <img class="hero__arch" src="/src/assets/img/arch-mobile-1024.webp" srcset="/src/assets/img/arch-mobile-480.webp 480w, /src/assets/img/arch-mobile-1024.webp 1024w"
-            sizes="(min-width: 900px) 57vw, 100vw" alt="" fetchpriority="high">
-        </picture>
+        <div class="hero__stage">
+          <ul class="hero__slides">
+            <li class="hero__slide is-on">
+              <img src="/src/assets/img/hero-gate-wide-900.webp" srcset="/src/assets/img/hero-gate-wide-900.webp 900w, /src/assets/img/hero-gate-wide-1300.webp 1300w"
+                sizes="(min-width: 900px) 34vw, 78vw" width="1300" height="910" fetchpriority="high"
+                alt="Hotel Ekdant entrance: open iron gates, hanging flowers and a red carpet">
+            </li>
+            <li class="hero__slide">
+              <img src="/src/assets/img/hero-family-wide-900.webp" srcset="/src/assets/img/hero-family-wide-900.webp 900w, /src/assets/img/hero-family-wide-1300.webp 1300w"
+                sizes="(min-width: 900px) 34vw, 78vw" width="1300" height="910" loading="lazy" decoding="async"
+                alt="Family room with two double beds">
+            </li>
+            <li class="hero__slide">
+              <img src="/src/assets/img/hero-evening-wide-900.webp" srcset="/src/assets/img/hero-evening-wide-900.webp 900w, /src/assets/img/hero-evening-wide-1300.webp 1300w"
+                sizes="(min-width: 900px) 34vw, 78vw" width="1300" height="910" loading="lazy" decoding="async"
+                alt="The hotel’s golden façade lit up in the evening">
+            </li>
+          </ul>
+          <img class="hero__gateway" src="/src/assets/img/hero-gateway-1536.webp" srcset="/src/assets/img/hero-gateway-1152.webp 1152w, /src/assets/img/hero-gateway-1536.webp 1536w"
+            sizes="(min-width: 900px) 70vw, 156vw" width="1536" height="1024" alt="" fetchpriority="high">
+        </div>
       </div>
       <div class="hero__text">
         <h1>Stay in <span class="nowrap">New Panvel,</span> <em>feel like home.</em></h1>
+        <svg class="lotus" aria-hidden="true"><use href="#i-lotus"/></svg>
         <p>10 minutes from Navi Mumbai Airport and Panvel railway station, and 5 minutes from Khandeshwar railway station. AC rooms for couples and families, available 24/7.</p>
         <div class="hero__actions">
           <a class="btn btn--gold" href="{{WHATSAPP_LINK}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Book on WhatsApp</a>

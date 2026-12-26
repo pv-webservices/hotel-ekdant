@@ -38,10 +38,14 @@ function roomCard(room) {
   <article class="room" data-gallery>
     <div class="gallery" data-curtain>
       <ul class="gallery__track" tabindex="0" aria-label="Photos of the ${room.name}">${slides}</ul>
-      <div class="gallery__bar">
-        <p class="gallery__count" aria-live="polite"><span data-count>1</span> of ${room.photos.length}</p>
-        <button type="button" class="gallery__nav" data-prev aria-label="Previous photo">${icon('back')}</button>
-        <button type="button" class="gallery__nav" data-next aria-label="Next photo">${icon('next')}</button>
+    </div>
+    <div class="room__controls">
+      <ul class="room__thumbs">${thumbs}</ul>
+      <div class="pager">
+        <p class="pager__count" aria-live="polite"><strong data-count>1</strong> of ${room.photos.length}</p>
+        <span class="pager__line" aria-hidden="true"></span>
+        <button type="button" class="pager__btn" data-prev aria-label="Previous photo">${icon('back')}</button>
+        <button type="button" class="pager__btn" data-next aria-label="Next photo">${icon('next')}</button>
       </div>
     </div>
     <div class="room__body">
@@ -53,14 +57,13 @@ function roomCard(room) {
         <a class="text-link" href="#book" data-pick-room="${room.name}">Check my dates</a>
       </div>
     </div>
-    <ul class="room__thumbs">${thumbs}</ul>
   </article>`
 }
 
 const detailTiles = () => details.map(({ photo, text, alt, size }) => `
   <li class="detail detail--${photo}" data-reveal>
-    <img src="${IMAGE_PATH}/detail-${photo}-480.webp" srcset="${IMAGE_PATH}/detail-${photo}-480.webp 480w, ${IMAGE_PATH}/detail-${photo}-900.webp ${Math.min(size[0], 900)}w"
-      sizes="(min-width: 900px) 36vw, 50vw" width="${size[0]}" height="${size[1]}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
+    <div class="detail__photo"><img src="${IMAGE_PATH}/detail-${photo}-480.webp" srcset="${IMAGE_PATH}/detail-${photo}-480.webp 480w, ${IMAGE_PATH}/detail-${photo}-900.webp ${Math.min(size[0], 900)}w"
+      sizes="(min-width: 900px) 36vw, 50vw" width="${size[0]}" height="${size[1]}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async"></div>
     <p>${text}</p>
   </li>`).join('')
 

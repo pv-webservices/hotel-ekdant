@@ -58,9 +58,6 @@
 .travel-list li { display: flex; align-items: center; gap: 12px; line-height: 1.350; }
 .travel-list svg { width: 26px; height: 26px; flex: none; color: var(--crimson); }
 
-/* Dark sections get a warm glow over the silk */
-.hero { background: radial-gradient(90% 80% at 12% 0%, rgb(160 0 0 / .5), transparent 70%), radial-gradient(70% 60% at 45% 100%, rgb(214 160 60 / .2), transparent 70%), var(--silk); }
-
 .promise { background: #f8ecdc; padding-top: clamp(8.500rem, 14vw, 13.500rem); padding-bottom: clamp(11rem, 19vw, 18rem); }
 .promise .heading { padding: 0; }
 

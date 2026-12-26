@@ -25,6 +25,7 @@
   --marigold-light: #ffd552;
   --maroon: #3f0306;
   --maroon-light: #5a080c;
+  --maroon-deep: #2a0204;
   --ink: #1f1111;
   --ink-soft: #5d4a48;
   --beige: #f3e6cf;
@@ -54,5 +55,6 @@
   --header: 72px;
   --callbar: 62px;
   --ease: cubic-bezier(.22, .8, .24, 1);
+  --glide: cubic-bezier(.32, .72, 0, 1); /* long, soft landing for panels */
 }
 @media (min-width: 900px) { :root { --header: 88px; --callbar: 0px; } }

@@ -15,19 +15,14 @@ const QUALITY = 76
 const FULL_BLEED = [900, 1400, 2000]
 const CARD = [240, 640, 1080, 1600]
 const DETAIL = [480, 900]
-const HERO = [640, 980]
-const HERO_WIDE = [900, 1300]
+const HERO = [900, 1300]
 
 /** crop is { left, top, width, height } in source pixels */
 const photos = [
-  // Hero slides sit behind the carved gold arch, which hides the cut-off banquet sign at the top
-  { from: 'Entrane.jpg', to: 'hero-gate', widths: HERO, crop: { left: 500, top: 0, width: 980, height: 1225 } },
-  { from: 'Room 4_6.jpg', to: 'hero-family', widths: HERO, crop: { left: 860, top: 100, width: 1100, height: 1233 } },
-  { from: 'evening.png', to: 'hero-evening', widths: HERO, dir: GENERATED_DIR, crop: { left: 60, top: 0, width: 1000, height: 1000 } },
-  // Wider crops of the same three photos for desktop
-  { from: 'Entrane.jpg', to: 'hero-gate-wide', widths: HERO_WIDE, crop: { left: 345, top: 45, width: 1300, height: 910 } },
-  { from: 'Room 4_6.jpg', to: 'hero-family-wide', widths: HERO_WIDE, crop: { left: 290, top: 143, width: 1700, height: 1190 } },
-  { from: 'evening.png', to: 'hero-evening-wide', widths: HERO_WIDE, dir: GENERATED_DIR, crop: { left: 40, top: 0, width: 1130, height: 790 } },
+  // Hero slides show through the opening of the painted gateway, which has the same shape (1.43 : 1)
+  { from: 'Entrane.jpg', to: 'hero-gate-wide', widths: HERO, crop: { left: 345, top: 45, width: 1300, height: 910 } },
+  { from: 'Room 4_6.jpg', to: 'hero-family-wide', widths: HERO, crop: { left: 290, top: 143, width: 1700, height: 1190 } },
+  { from: 'evening.png', to: 'hero-evening-wide', widths: HERO, dir: GENERATED_DIR, crop: { left: 40, top: 0, width: 1130, height: 790 } },
   // Arrival walk
   { from: 'Facade1.jpg', to: 'street', widths: FULL_BLEED },
   { from: 'Stair3.jpg', to: 'stairs', widths: FULL_BLEED },
@@ -91,8 +86,8 @@ async function processPhoto({ from, to, widths, crop, dir = SOURCE_DIR }) {
       .toFile(output(width))))
 }
 
-/** Cuts the flat blue opening out of the generated gold arch, leaving a transparent frame */
-async function processArch(name, widths) {
+/** Cuts the flat blue opening out of the painted gateway, so the photos show through it */
+async function processGateway(name, widths) {
   const file = path.join(GENERATED_DIR, `${name}.png`)
   if (await modifiedAt(file) === null) return
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
@@ -141,5 +136,5 @@ const queue = [...photos]
 const worker = async () => {
   for (let photo = queue.shift(); photo; photo = queue.shift()) await processPhoto(photo)
 }
-await Promise.all([processBrand(), processArch('arch-desktop', [900, 1536]), processArch('arch-mobile', [480, 1024]), ...Array.from({ length: CONCURRENCY }, worker)])
+await Promise.all([processBrand(), processGateway('hero-gateway', [1152, 1536]), ...Array.from({ length: CONCURRENCY }, worker)])
 console.log('Images ready')

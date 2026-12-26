@@ -25,29 +25,55 @@
 .callbar__wa { background: #14803f; }
 @media (min-width: 900px) { .callbar { display: none; } .float-wa { display: grid; } }
 
-/* Drawer: a modal dialog, so it always sits above the page at any scroll position */
+/* Drawer: a modal dialog, so it always sits above the page at any scroll position.
+   The panel glides in first, then its contents settle one after another. */
 .drawer {
   position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0;
   width: min(88vw, 400px); max-width: none; height: 100dvh; max-height: none;
-  border: 0; background: var(--silk); color: var(--white);
-  transform: translateX(100%); transition: transform .4s var(--ease);
+  border: 0; border-left: 1.5px solid var(--gold); background: var(--maroon); color: var(--white);
+  transform: translate3d(102%, 0, 0); transition: transform .55s var(--glide); will-change: transform; /* closing time is DRAWER_MS in interface.js */
   overflow-y: auto; overscroll-behavior: contain;
 }
 .drawer.is-open { transform: none; }
-.drawer::backdrop { background: rgb(31 17 17 / .65); opacity: 0; transition: opacity .4s; }
+.drawer::backdrop { background: rgb(31 5 6 / .72); opacity: 0; transition: opacity .55s var(--glide); }
 .drawer.is-open::backdrop { opacity: 1; }
-.drawer__in { min-height: 100%; display: flex; flex-direction: column; }
-.drawer__top { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--beige); border-bottom: 2px solid var(--gold); }
-.drawer__top img { width: auto; height: 48px; }
-.drawer__close { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius); background: var(--crimson); color: var(--white); }
-.drawer__close .icon { width: 24px; height: 24px; }
-.drawer__nav { padding: 14px 24px; }
-.drawer__nav a {
-  display: block; padding: 14px 0; border-bottom: 1px solid rgb(255 255 255 / .18);
-  font: 400 1.650rem/1.350 var(--display); text-decoration: none;
+.drawer__in {
+  /* Room left above the links for the lanterns; on short screens they slide up behind the top bar */
+  --hang: clamp(28px, calc(100dvh - 545px), 172px);
+  min-height: 100%; display: flex; flex-direction: column;
+  /* The picture melts into the panel colour before its lower edge */
+  background:
+    linear-gradient(transparent, var(--maroon)) 0 calc(var(--hang) + 20px) / 100% 240px no-repeat,
+    linear-gradient(var(--maroon), var(--maroon)) 0 calc(var(--hang) + 259px) / 100% 100% no-repeat,
+    url('/src/assets/img/scene-lanterns-900.webp') 50% calc(var(--hang) - 106px) / 100% auto no-repeat;
 }
-.drawer__nav a:active { color: var(--gold-light); }
-.drawer__contact { margin-top: auto; padding: 16px 24px calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 10px; }
+.drawer__top {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 20px;
+  background: linear-gradient(#500a0e, var(--maroon) 85%); border-bottom: 1.5px solid var(--gold);
+}
+.drawer__nav { padding: var(--hang) 26px 14px; counter-reset: item; }
+.drawer__nav a {
+  position: relative; display: flex; align-items: center; justify-content: space-between; padding: 12px 0;
+  font: 400 1.600rem/1.300 var(--display); text-decoration: none; transition: color .25s;
+}
+.drawer__nav a + a { border-top: 1px solid rgb(214 160 60 / .32); }
+.drawer__nav a::after { content: ''; width: 8px; height: 8px; border: 1.5px solid var(--gold); transform: rotate(45deg); transition: background-color .25s; }
+.drawer__nav a:is(:active, :hover, [aria-current='page']) { color: var(--gold-light); }
+.drawer__nav a:is(:active, :hover, [aria-current='page'])::after { background: var(--gold); }
+.drawer__contact { margin-top: auto; padding: 16px 26px calc(26px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.drawer__contact .btn--gold { grid-column: 1 / -1; }
+.drawer__phone { min-height: 50px; padding: 10px 4px; font-size: 1rem; white-space: nowrap; }
+.drawer__phone .icon { display: none; } /* leaves room for the whole number */
+@media (max-width: 374px) { .drawer__contact { grid-template-columns: 1fr; } }
+
+.drawer__nav a, .drawer__contact .btn { opacity: 0; translate: 30px 0; transition: opacity .25s, translate .25s, color .25s; }
+.drawer.is-open :is(.drawer__nav a, .drawer__contact .btn) {
+  opacity: 1; translate: 0 0;
+  transition: opacity .5s calc(.16s + var(--i, 0) * .045s) ease-out, translate .7s calc(.16s + var(--i, 0) * .045s) var(--glide), color .25s;
+}
+.drawer__nav a:nth-child(2) { --i: 1; } .drawer__nav a:nth-child(3) { --i: 2; } .drawer__nav a:nth-child(4) { --i: 3; }
+.drawer__nav a:nth-child(5) { --i: 4; } .drawer__nav a:nth-child(6) { --i: 5; }
+.drawer__contact .btn { --i: 6; } .drawer__contact .btn + .btn { --i: 7; } .drawer__contact .btn + .btn + .btn { --i: 8; }
 
 .zoom {
   width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0;

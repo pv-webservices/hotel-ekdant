@@ -28,8 +28,8 @@
 <dialog class="drawer" data-drawer aria-label="Menu">
   <div class="drawer__in">
     <div class="drawer__top">
-      <img src="/src/assets/brand/logo.webp" width="720" height="300" alt="Hotel Ekdant" loading="lazy">
-      <button type="button" class="drawer__close" data-drawer-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <span class="plaque"><img src="/src/assets/brand/logo.webp" width="720" height="300" alt="Hotel Ekdant" loading="lazy"></span>
+      <button type="button" class="menu-btn drawer__close" data-drawer-close aria-label="Close menu"><span class="menu-btn__lines" aria-hidden="true"></span></button>
     </div>
     <nav class="drawer__nav" aria-label="Mobile">
       <a href="{{HOME}}#rooms">Rooms</a>
@@ -41,8 +41,8 @@
     </nav>
     <div class="drawer__contact">
       <a class="btn btn--gold" href="{{WHATSAPP_LINK}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Book on WhatsApp</a>
-      <a class="btn btn--line" href="tel:{{PHONE_1_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_1}}</a>
-      <a class="btn btn--line" href="tel:{{PHONE_2_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_2}}</a>
+      <a class="btn btn--line drawer__phone" href="tel:{{PHONE_1_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_1}}</a>
+      <a class="btn btn--line drawer__phone" href="tel:{{PHONE_2_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_2}}</a>
     </div>
   </div>
 </dialog>

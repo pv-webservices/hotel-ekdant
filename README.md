@@ -30,8 +30,8 @@ Every push to `main` redeploys the site.
 
 ## Generated images
 
-`source-generated/` holds the pictures made with Codex: the Ganesha relief, the carved gold
-arch around the hero (`arch-desktop.png`, `arch-mobile.png`; `arch.png` is the earlier, heavier one), the maroon silk background, and the evening view of the façade (an edit
+`source-generated/` holds the pictures made with Codex: the Ganesha relief, the painted
+gateway around the hero photos (`hero-gateway.png`; its flat blue opening is cut out by the image script), the maroon silk background, and the evening view of the façade (an edit
 of the client's own `Facade1.jpg`). The `scene-*.png` paintings are the section backgrounds, which follow
 one stay from dawn to night; they are illustrations, not pictures of the hotel. Everything else is the client's photography.
 

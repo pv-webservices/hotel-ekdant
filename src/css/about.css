@@ -43,5 +43,3 @@
 .reach .heading p { color: var(--blush); }
 .reach__action { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 56px); }
 
-.header__nav [aria-current='page'] { color: var(--crimson); background-size: 100% 2px; }
-.drawer__nav [aria-current='page'] { color: var(--gold-light); }

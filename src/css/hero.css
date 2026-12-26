@@ -1,29 +1,35 @@
-.hero { position: relative; background: var(--silk); color: var(--white); }
-.hero__media { position: relative; overflow: hidden; background: var(--maroon-light); }
+/* A painted gateway fills the banner, and the hotel's own photos show through its opening */
+.hero { position: relative; background: var(--maroon); color: var(--white); }
+.hero__media { overflow: hidden; }
+/* The stage always keeps the painting's 3:2 shape, so the photos stay lined up with the opening */
+.hero__stage { position: absolute; aspect-ratio: 3 / 2; }
+.hero__slides { position: absolute; inset: 24% 7.900% 23.300% 41.700%; overflow: hidden; background: var(--maroon-light); }
 .hero__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.200s ease, visibility 0s 1.200s; }
 .hero__slide.is-on { opacity: 1; visibility: visible; transition: opacity 1.200s ease; z-index: 1; }
-.hero__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 60%; }
-.hero__slide:nth-child(2) img { object-position: 60% 100%; }
+.hero__slide img { width: 100%; height: 100%; object-fit: cover; }
 .hero__slide.is-on img { animation: drift-in 9s ease-out both; }
-@keyframes drift-in { from { transform: scale(1.090); } to { transform: scale(1); } }
-
-.hero__slides { position: absolute; inset: 0; overflow: hidden; }
-/* The carved gateway frames the slides, bleeding a hair past the edges. One file is drawn for
-   wide banners and one for phones, so the flowers never stretch. */
-.hero__arch {
-  position: absolute; z-index: 2; top: -1%; left: -.5%; width: 101%; max-width: none; height: auto; min-height: 102%;
-  pointer-events: none; filter: drop-shadow(0 4px 10px rgb(20 2 3 / .5));
+@keyframes drift-in { from { transform: scale(1.080); } to { transform: scale(1); } }
+.hero__gateway { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+/* The two lanterns glow softly */
+.hero__stage::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 37% 49%, rgb(255 178 66 / .5), transparent 11%),
+    radial-gradient(circle at 96.700% 49%, rgb(255 178 66 / .5), transparent 11%);
+  animation: glow 4.500s ease-in-out infinite alternate;
 }
+@keyframes glow { from { opacity: .35; } 40% { opacity: .8; } 55% { opacity: .6; } to { opacity: 1; } }
 
-.hero__text { position: relative; padding: 26px var(--gutter) 84px; display: grid; gap: 14px; }
+.hero__text { position: relative; z-index: 3; padding: 6px var(--gutter) 72px; display: grid; gap: 14px; }
 .hero h1 em { font-style: normal; color: var(--gold-light); }
-.hero__text p { color: var(--blush); max-width: 34em; }
+.hero__text p { color: var(--blush); max-width: 32em; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.hero__text > * { animation: rise .7s var(--ease) both; }
+.hero__text > * { animation: rise .8s var(--ease) both; }
 .hero__text > :nth-child(1) { animation-delay: .100s; }
-.hero__text > :nth-child(2) { animation-delay: .200s; }
-.hero__text > :nth-child(3) { animation-delay: .300s; }
-.hero__text > :nth-child(4) { animation-delay: .400s; }
+.hero__text > :nth-child(2) { animation-delay: .180s; }
+.hero__text > :nth-child(3) { animation-delay: .260s; }
+.hero__text > :nth-child(4) { animation-delay: .340s; }
+.hero__text > :nth-child(5) { animation-delay: .420s; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
 .hero__tabs { display: flex; align-items: stretch; gap: 14px; margin-top: 8px; }
@@ -43,27 +49,25 @@
 .hero__tabs .hero__pause { display: grid; place-items: center; width: 44px; padding: 0; color: var(--gold); }
 
 @media (max-width: 899px) {
-  .hero__media { height: clamp(250px, max(38svh, 78vw), 640px); }
+  .hero__media { position: relative; height: 94vw; -webkit-mask: linear-gradient(#000 84%, transparent); mask: linear-gradient(#000 84%, transparent); }
+  .hero__stage { width: 155vw; top: 0; right: -1.500vw; }
   /* Slide buttons sit right under the picture they change */
-  .hero__text { padding-top: 14px; }
   .hero__tabs { order: -1; margin: 0; }
 }
 @media (max-width: 480px) { .hero__actions .btn { flex: 1 1 auto; padding-inline: 16px; } }
 
 @media (min-width: 900px) {
-  .hero { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); min-height: clamp(500px, calc(100svh - var(--header) - 244px), 860px); }
-  .hero h1 { font-size: clamp(3.200rem, 4.650vw, 5.900rem); }
-  .hero__media { order: 2; }
-  .hero__text { align-content: center; gap: 20px; padding: 34px clamp(20px, 2.500vw, 56px) 34px var(--gutter); }
+  .hero { --hero-height: clamp(500px, min(calc(100svh - var(--header) - 150px), 62vw), 860px); display: grid; min-height: var(--hero-height); }
+  .hero__media { position: absolute; inset: 0; }
+  .hero__stage {
+    /* Wide enough to fill the banner, but never so wide that it runs under the text.
+       If the banner is taller than the painting, the painting stands on its lower edge. */
+    --stage: min(max(calc(var(--hero-height) * 1.500), 64vw), 74vw);
+    top: max(0px, calc(100% - var(--stage) / 1.500)); right: 0; width: var(--stage);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 14%);
+  }
+  .hero__text { width: 45%; align-content: center; gap: 20px; padding: 40px 0 40px var(--gutter); }
+  .hero h1 { font-size: clamp(2.700rem, 4.500vw, 5.700rem); }
 }
-/* Short laptop screens: keep the booking panel in the first view */
-@media (min-width: 1271px) and (max-height: 820px) {
-  .hero { min-height: clamp(420px, calc(100svh - var(--header) - 244px), 860px); }
-  .hero h1 { font-size: clamp(2.900rem, 3.900vw, 4.200rem); }
-  .hero__text { gap: 12px; padding-block: 20px; }
-}
-/* Wide crops: keep both beds, and the whole hotel sign, inside the arch */
-@media (min-width: 1100px) {
-  .hero__slide:nth-child(2) img { object-position: 50% 80%; }
-  .hero__slide:nth-child(3) img { object-position: 50% 60%; }
-}
+@media (min-width: 900px) and (max-width: 1199px) { .hero__text { width: 41%; } }
+@media (min-width: 900px) and (max-height: 760px) { .hero__text { gap: 14px; padding-block: 24px; } .hero h1 { font-size: clamp(2.600rem, 3.900vw, 4.200rem); } }
