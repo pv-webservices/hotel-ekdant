@@ -75,6 +75,20 @@ export function initWalk() {
   update()
 }
 
+/** Painted backgrounds move a little slower than the page, which gives them depth */
+export function initScenes() {
+  const TRAVEL = 7 // percent of the image height; .scene img leaves this much spare in CSS
+  if (reducedMotion.matches) return
+  document.querySelectorAll('.scene:not(.scene--follow) img').forEach((image) => {
+    const box = image.closest('.scene')
+    onScrollNear(box, () => {
+      const { top, height } = box.getBoundingClientRect()
+      const progress = clamp((window.innerHeight - top) / (window.innerHeight + height))
+      image.style.transform = `translate3d(0, ${((progress - 0.5) * TRAVEL).toFixed(2)}%, 0)`
+    })
+  })
+}
+
 /** The Devanagari name slides slowly sideways behind the story */
 export function initDrift() {
   if (reducedMotion.matches) return

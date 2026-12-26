@@ -73,6 +73,8 @@ function initZoom() {
 }
 
 export function initGalleries() {
+  const galleries = document.querySelectorAll('[data-gallery]')
+  if (galleries.length === 0) return
   const openZoom = initZoom()
-  document.querySelectorAll('[data-gallery]').forEach((root) => initCarousel(root, openZoom))
+  galleries.forEach((root) => initCarousel(root, openZoom))
 }

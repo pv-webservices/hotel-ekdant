@@ -1,0 +1,47 @@
+/* About page. Shared sections (header, scenes, closing, footer) keep their own styles. */
+.about-hero { position: relative; background: var(--maroon); color: var(--white); }
+.about-hero__text { display: grid; gap: 18px; padding: 0 var(--gutter) 84px; }
+.about-hero h1 em { font-style: normal; color: var(--gold-light); }
+.about-hero p { max-width: 32em; color: var(--blush); }
+.about-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+@media (max-width: 899px) {
+  /* Phones: the gateway sits above the text and fades into the maroon */
+  .about-hero .scene { inset: 0 0 auto; height: 108vw; max-height: 720px; -webkit-mask: linear-gradient(#000 68%, transparent); mask: linear-gradient(#000 68%, transparent); }
+  .about-hero .scene img { object-position: 50% 0; top: 0; }
+  .about-hero__text { padding-top: min(96vw, 640px); }
+}
+@media (min-width: 900px) {
+  .about-hero { display: grid; align-items: center; min-height: clamp(560px, calc(100svh - var(--header) - 40px), 920px); }
+  .about-hero .scene img { object-position: 100% 45%; }
+  .about-hero__text { width: 54%; gap: 24px; padding-block: 72px 96px; }
+  .about-hero h1 { font-size: clamp(3.200rem, 4.900vw, 5.900rem); }
+}
+
+.story { position: relative; display: grid; gap: 40px; padding: clamp(9rem, 15vw, 14rem) var(--gutter) clamp(12rem, 20vw, 19rem); background: #f8ecdc; }
+.story h2, .kinds h2 { color: var(--crimson); }
+.story__text { display: grid; gap: 18px; align-content: center; }
+.story__text p { max-width: 34em; }
+.story__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.story__photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+.story__photos > :first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.story__photos > :not(:first-child) { aspect-ratio: 1; }
+.story__photos > * { padding: 5px; border: 1.5px solid var(--gold); border-radius: 9px; background: var(--ivory); min-height: 0; overflow: hidden; }
+@media (min-width: 900px) { .story { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(48px, 6vw, 104px); align-items: center; } }
+
+.kinds { position: relative; padding: calc(var(--section) + 10px) 0 var(--section); background: var(--ivory); }
+.kinds .scene--follow::after { content: ''; position: absolute; inset: 0; background: rgb(255 240 214 / .42); }
+.kinds__list { display: grid; gap: 32px; padding: 0 var(--gutter); }
+.room-tile a { display: block; color: inherit; text-decoration: none; }
+.room-tile img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); outline: 1.5px solid var(--gold); outline-offset: 5px; transition: outline-offset .350s var(--ease); }
+.room-tile h3 { margin-top: 22px; color: var(--crimson); }
+.room-tile p { margin-top: 4px; max-width: 34em; }
+@media (hover: hover) { .room-tile a:hover img { outline-offset: 8px; } .room-tile a:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; } }
+@media (min-width: 900px) { .kinds__list { grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 4vw, 64px); } }
+
+.reach { padding: calc(var(--section) + 20px) 0 clamp(250px, 29vw, 460px); background: var(--maroon); color: var(--white); }
+.reach .heading h2, .reach .route__stop strong { color: var(--gold-light); }
+.reach .heading p { color: var(--blush); }
+.reach__action { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 56px); }
+
+.header__nav [aria-current='page'] { color: var(--crimson); background-size: 100% 2px; }
+.drawer__nav [aria-current='page'] { color: var(--gold-light); }

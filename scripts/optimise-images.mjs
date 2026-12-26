@@ -51,6 +51,14 @@ const photos = [
   { from: 'ganesha.png', to: 'ganesha', widths: [640, 1024], dir: GENERATED_DIR },
   { from: 'evening.png', to: 'evening', widths: [900, 1536], dir: GENERATED_DIR },
   { from: 'evening.png', to: 'evening-tall', widths: [480, 760], dir: GENERATED_DIR, crop: { left: 60, top: 60, width: 760, height: 950 } },
+  { from: 'scene-lanterns.png', to: 'scene-lanterns', widths: [900], dir: GENERATED_DIR },
+  // Painted section backgrounds: the full picture, plus a 640px-wide slice for phones.
+  // The number is the left edge of the slice, chosen to keep the main subject.
+  ...Object.entries({ dawn: 470, courtyard: 448, jali: 0, garden: 896, shrine: 896, dusk: 850, welcome: 880 })
+    .flatMap(([name, left]) => [
+      { from: `scene-${name}.png`, to: `scene-${name}`, widths: [1536], dir: GENERATED_DIR },
+      { from: `scene-${name}.png`, to: `scene-${name}-tall`, widths: [640], dir: GENERATED_DIR, crop: { left, top: 0, width: 640, height: 1024 } },
+    ]),
   { from: 'silk.png', to: 'silk', widths: [1000], dir: GENERATED_DIR, crop: { left: 0, top: 0, width: 1133, height: 704 } },
 ]
 

@@ -1,6 +1,7 @@
 // Build-time HTML helpers. Output is plain static HTML, so the content is
 // there for search engines and visitors before any script runs.
-import { arrival, details, rooms, site } from '../site.config.js'
+import { readFileSync } from 'node:fs'
+import { arrival, details, rooms, site, travel } from '../site.config.js'
 
 const WIDTHS = { full: [900, 1400, 2000], card: [640, 1080, 1600] }
 const IMAGE_PATH = '/src/assets/img'
@@ -75,6 +76,34 @@ const arrivalSteps = () => arrival.map((step, i) => `
     <div class="walk__caption"><h3>${step.title}</h3><p>${step.text}</p></div>
   </li>`).join('')
 
+/** Travel times as large figures along a gold route line */
+const travelRoute = () => `<ul class="route">${travel.map(({ minutes, place, icon: name }) => `
+  <li class="route__stop" data-reveal>
+    <span class="route__mark"><svg aria-hidden="true"><use href="#i-${name}"/></svg></span>
+    <p><strong>${minutes} min</strong> <span>from ${place}</span></p>
+  </li>`).join('')}</ul>`
+
+const travelList = () => `<ul class="travel-list">${travel.map(({ minutes, place, icon: name }) => `
+  <li><svg aria-hidden="true"><use href="#i-${name}"/></svg><span><strong>${minutes} min</strong> from ${place}</span></li>`).join('')}</ul>`
+
+/** Painted background: a wide crop for desktop, a tall one for phones */
+const scene = (name, modifier = '') => `<div class="scene ${modifier}" aria-hidden="true">
+  <picture>
+    <source media="(max-width: 899px)" srcset="${IMAGE_PATH}/scene-${name}-tall-640.webp">
+    <img src="${IMAGE_PATH}/scene-${name}-1536.webp" width="1536" height="1024" alt="" ${name === 'welcome' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+  </picture>
+</div>`
+
+/** Room tiles for the About page, each using the room's first photo */
+const roomTiles = () => rooms.map(({ name, text, photos: [[photo, alt]] }) => `
+  <li class="room-tile" data-reveal>
+    <a href="./#rooms">
+      ${image({ name: photo, alt, set: 'card', sizes: '(min-width: 900px) 44vw, 100vw' })}
+      <h3>${name}</h3>
+      <p>${text}</p>
+    </a>
+  </li>`).join('')
+
 const roomOptions = () => rooms.map((room) => `<option>${room.name}</option>`).join('')
 
 function structuredData() {
@@ -101,7 +130,14 @@ function structuredData() {
 const mapQuery = encodeURIComponent(
   `${site.name}, Sector 13, Khanda Colony, ${site.address.locality}, ${site.address.region} ${site.address.postcode}`)
 
+const SCENES = ['dawn', 'courtyard', 'jali', 'garden', 'shrine', 'dusk', 'welcome']
+
 const tokens = {
+  ...Object.fromEntries(SCENES.map((name) => [`SCENE_${name.toUpperCase()}`, scene(name)])),
+  SCENE_JALI_FOLLOW: scene('jali', 'scene--follow'),
+  TRAVEL_ROUTE: travelRoute(),
+  TRAVEL_LIST: travelList(),
+  ROOM_TILES: roomTiles(),
   PHONE_1: site.phones[0].display,
   PHONE_1_DIAL: site.phones[0].dial,
   PHONE_2: site.phones[1].display,
@@ -123,9 +159,20 @@ const tokens = {
   STRUCTURED_DATA: structuredData(),
 }
 
-export function renderTokens(html) {
-  return html.replace(/\{\{(\w+)\}\}/g, (match, key) => {
-    if (!(key in tokens)) throw new Error(`Unknown template token ${match}`)
-    return tokens[key]
-  })
+/** Links to homepage sections need "./" in front of the hash on every other page */
+const pageTokens = (page) => ({
+  HOME: page === 'index' ? '' : './',
+  ABOUT_CURRENT: page === 'about' ? ' aria-current="page"' : '',
+})
+
+const readPartial = (name) => readFileSync(new URL(`./partials/${name}.html`, import.meta.url), 'utf8')
+
+export function renderTokens(html, page = 'index') {
+  const values = { ...tokens, ...pageTokens(page) }
+  return html
+    .replace(/\{\{> ([\w-]+)\}\}/g, (match, name) => readPartial(name))
+    .replace(/\{\{(\w+)\}\}/g, (match, key) => {
+      if (!(key in values)) throw new Error(`Unknown template token ${match}`)
+      return values[key]
+    })
 }

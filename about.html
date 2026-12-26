@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About Hotel Ekdant, New Panvel | Our story, rooms and location</title>
+  <meta name="description" content="About Hotel Ekdant in Khanda Colony, New Panvel East: where our name comes from, the rooms we offer, and how close we are to Navi Mumbai Airport, Panvel and Khandeshwar stations.">
+  <meta name="theme-color" content="#4a0508">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About Hotel Ekdant, New Panvel">
+  <meta property="og:description" content="Our name, our rooms and how to reach us in Khanda Colony, New Panvel East.">
+  <meta property="og:image" content="./share.jpg">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/src/css/main.css">
+</head>
+<body>
+  {{> sprite}}
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  {{> header}}
+
+  <main id="main">
+    <section class="about-hero scallop" id="top">
+      {{SCENE_WELCOME}}
+      <div class="about-hero__text">
+        <h1>The door is open <em>at Hotel Ekdant</em></h1>
+        <p>We’re a hotel in Khanda Colony, New Panvel East, for couples, families and anyone passing through. Come at any hour. Rooms are available 24/7.</p>
+        <div class="about-hero__actions">
+          <a class="btn btn--gold" href="{{WHATSAPP_LINK}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Book on WhatsApp</a>
+          <a class="btn btn--line" href="./#rooms">See the rooms</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" aria-labelledby="story-title">
+      {{SCENE_COURTYARD}}
+      <div class="story__text" data-reveal>
+        <h2 id="story-title">Behind the golden façade</h2>
+        <p>From the street you’ll see carved columns and scalloped arches, with the black Hotel Ekdant board above the gate. Wide granite stairs lead up past framed paintings to our reception on the 2nd floor.</p>
+        <p>From there it’s a short walk down a bright corridor to your own numbered door, white linen and AC. Wi-Fi is free for every guest.</p>
+        <p>Couples are always welcome, and families can stay together in one room with two double beds.</p>
+      </div>
+      <div class="story__photos" data-reveal>
+        <div><img src="/src/assets/img/reception-1400.webp" srcset="/src/assets/img/reception-900.webp 900w, /src/assets/img/reception-1400.webp 1400w" sizes="(min-width: 900px) 48vw, 92vw" width="2000" height="1333" alt="Hotel Ekdant reception desk with a Ganesha figure on the counter" loading="lazy" decoding="async"></div>
+        <div><img src="/src/assets/img/stairs-900.webp" width="900" height="600" alt="Granite staircase leading up to the hotel corridor" loading="lazy" decoding="async"></div>
+        <div><img src="/src/assets/img/corridor-900.webp" width="900" height="600" alt="Bright corridor with numbered wooden doors" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+
+    <section class="name cornice" id="name" aria-labelledby="name-title">
+      {{SCENE_SHRINE}}
+      <p class="name__word" lang="hi" aria-hidden="true" data-drift>एकदंत</p>
+      <div class="name__in">
+        <figure class="name__art" data-reveal>
+          <img src="/src/assets/img/ganesha-640.webp" srcset="/src/assets/img/ganesha-640.webp 640w, /src/assets/img/ganesha-1024.webp 1024w"
+            sizes="(min-width: 900px) 38vw, 84vw" width="1024" height="1536" loading="lazy" decoding="async"
+            alt="Carved golden relief of Lord Ganesha with a single tusk, framed by a scalloped arch">
+        </figure>
+        <div class="name__text" data-reveal>
+          <h2 id="name-title">Why we’re called Ekdant</h2>
+          <svg class="lotus" aria-hidden="true"><use href="#i-lotus"/></svg>
+          <p>Ekdant means “one tusk”, and it is one of the names of Lord Ganesha. In a well-loved story, he breaks off his own tusk to use as a pen, so that he can keep writing down the Mahabharata without a pause.</p>
+          <p>He is remembered at the start of every journey, and you’ll find him on our reception desk, there to greet you as yours pauses for the night.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kinds" aria-labelledby="kinds-title">
+      {{SCENE_JALI_FOLLOW}}
+      <div class="heading" data-reveal>
+        <h2 id="kinds-title">Four kinds of room to choose from</h2>
+        <svg class="lotus" aria-hidden="true"><use href="#i-lotus"/></svg>
+        <p>Each one has AC, a wall TV and free Wi-Fi. These are photos of our own rooms.</p>
+      </div>
+      <ul class="kinds__list">{{ROOM_TILES}}</ul>
+    </section>
+
+    <section class="reach cornice" aria-labelledby="reach-title">
+      {{SCENE_DUSK}}
+      <div class="heading" data-reveal>
+        <h2 id="reach-title">Close to wherever you arrive</h2>
+        <svg class="lotus" aria-hidden="true"><use href="#i-lotus"/></svg>
+        <p>{{STREET}}, opposite the Indian Oil petrol pump, New Panvel East.</p>
+      </div>
+      {{TRAVEL_ROUTE}}
+      <div class="reach__action"><a class="btn btn--gold" href="{{DIRECTIONS}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a></div>
+    </section>
+
+    {{> closing}}
+  </main>
+
+  {{> footer}}
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

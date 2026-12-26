@@ -1,0 +1,48 @@
+<footer class="footer">
+  <div class="footer__in">
+    <a class="footer__logo" href="{{HOME}}#top" aria-label="Hotel Ekdant, home">
+      <img src="/src/assets/brand/logo.webp" width="720" height="300" alt="Hotel Ekdant" loading="lazy">
+    </a>
+    <address class="footer__address">{{STREET}}, {{LANDMARK}}, {{AREA}}</address>
+    <ul class="footer__contact">
+      <li><a href="tel:{{PHONE_1_DIAL}}">{{PHONE_1}}</a></li>
+      <li><a href="tel:{{PHONE_2_DIAL}}">{{PHONE_2}}</a></li>
+      <li><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+    </ul>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="{{HOME}}#rooms">Rooms</a><a href="{{HOME}}#arrive">Arriving</a><a href="{{HOME}}#name">Our name</a><a href="{{HOME}}#location">Location</a><a href="./about.html"{{ABOUT_CURRENT}}>About us</a><a href="{{HOME}}#book">Check availability</a>
+    </nav>
+  </div>
+  <p class="footer__end">© {{YEAR}} Hotel Ekdant, New Panvel</p>
+</footer>
+
+<a class="float-wa" href="{{WHATSAPP_LINK}}" target="_blank" rel="noopener" aria-label="Chat with Hotel Ekdant on WhatsApp">
+  <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+
+<nav class="callbar" aria-label="Quick contact">
+  <a class="callbar__call" href="tel:{{PHONE_1_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+  <a class="callbar__wa" href="{{WHATSAPP_LINK}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+</nav>
+
+<dialog class="drawer" data-drawer aria-label="Menu">
+  <div class="drawer__in">
+    <div class="drawer__top">
+      <img src="/src/assets/brand/logo.webp" width="720" height="300" alt="Hotel Ekdant" loading="lazy">
+      <button type="button" class="drawer__close" data-drawer-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="drawer__nav" aria-label="Mobile">
+      <a href="{{HOME}}#rooms">Rooms</a>
+      <a href="{{HOME}}#arrive">Arriving</a>
+      <a href="{{HOME}}#name">Our name</a>
+      <a href="{{HOME}}#location">Location</a>
+      <a href="./about.html"{{ABOUT_CURRENT}}>About us</a>
+      <a href="{{HOME}}#book">Check availability</a>
+    </nav>
+    <div class="drawer__contact">
+      <a class="btn btn--gold" href="{{WHATSAPP_LINK}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Book on WhatsApp</a>
+      <a class="btn btn--line" href="tel:{{PHONE_1_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_1}}</a>
+      <a class="btn btn--line" href="tel:{{PHONE_2_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_2}}</a>
+    </div>
+  </div>
+</dialog>

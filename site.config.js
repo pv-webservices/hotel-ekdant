@@ -18,6 +18,13 @@ export const site = {
   },
 }
 
+/** Travel times as given by the client */
+export const travel = [
+  { minutes: 10, place: 'Navi Mumbai Airport', icon: 'plane' },
+  { minutes: 10, place: 'Panvel railway station', icon: 'train' },
+  { minutes: 5, place: 'Khandeshwar railway station', icon: 'train' },
+]
+
 export const rooms = [
   {
     id: '1',

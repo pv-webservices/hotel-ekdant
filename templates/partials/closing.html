@@ -1,0 +1,22 @@
+<section class="closing cornice" aria-labelledby="closing-title">
+    <div class="closing__media">
+      <picture>
+        <source media="(max-width: 899px)" sizes="100vw"
+          srcset="/src/assets/img/evening-tall-480.webp 480w, /src/assets/img/evening-tall-760.webp 760w">
+        <img src="/src/assets/img/evening-1536.webp" srcset="/src/assets/img/evening-900.webp 900w, /src/assets/img/evening-1536.webp 1536w"
+          sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async"
+          alt="The Hotel Ekdant façade lit up in the evening">
+      </picture>
+    </div>
+    <div class="closing__text">
+      <div data-reveal>
+        <h2 id="closing-title">Your comfort, our priority</h2>
+        <p>Call or message at any hour. We’ll tell you which rooms are free and today’s rate.</p>
+      </div>
+      <ul class="closing__contacts" data-reveal>
+        <li><a href="tel:{{PHONE_1_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_1}}</a></li>
+        <li><a href="tel:{{PHONE_2_DIAL}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_2}}</a></li>
+        <li><a href="{{WHATSAPP_LINK}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp us</a></li>
+      </ul>
+    </div>
+  </section>

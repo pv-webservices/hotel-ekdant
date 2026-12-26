@@ -1,0 +1,84 @@
+/* Painted backgrounds that follow one stay from dawn to night:
+   dawn journey, welcome courtyard, sunlit rooms, afternoon garden, lamp-lit shrine, dusk, evening. */
+.scene { position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+/* 10% taller than the section, so the slow scroll movement never shows an edge */
+.scene img { position: absolute; left: 0; top: -5%; width: 100%; max-width: none; height: 110%; object-fit: cover; object-position: 50% 100%; }
+:where(.scene ~ *) { position: relative; z-index: 1; }
+
+/* Stays on screen while a long section scrolls over it */
+.scene--follow picture { display: block; height: 100%; }
+.scene--follow img { position: sticky; top: var(--header); height: calc(100svh - var(--header)); object-position: 0 0; }
+
+/* Maroon cornice with hanging scallops along the top of a section */
+.cornice { position: relative; }
+.cornice::before {
+  content: ''; position: absolute; z-index: 3; inset: 0 0 auto; height: 31px; background: var(--maroon); pointer-events: none;
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M0 0H60V20Q59 15 55 14 54 8 47 8 42 2 36 4 32 3 30 0 28 3 24 4 18 2 13 8 6 8 5 14 1 15 0 20Z'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 12px no-repeat, var(--tile) 50% 11px / 60px 20px repeat-x;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 12px no-repeat, var(--tile) 50% 11px / 60px 20px repeat-x;
+}
+
+/* Dawn: booking panel and travel times above the valley */
+.dawn { position: relative; display: flow-root; background: #fbefe2; padding-bottom: clamp(230px, 28vw, 440px); }
+@media (max-width: 899px) {
+  /* Phones: the valley keeps its own height, so the hills stay below the travel times */
+  .dawn { padding-bottom: max(290px, 50vw); }
+  .dawn .scene img {
+    top: auto; bottom: -30px; height: 820px;
+    -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%);
+  }
+}
+.connect { padding: clamp(3.500rem, 5.500vw, 5.500rem) 0 0; }
+
+.route { padding: 0 var(--gutter); display: grid; gap: 26px; }
+.route__stop { position: relative; display: flex; align-items: center; gap: 20px; }
+.route__mark {
+  position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%;
+  background: var(--maroon); color: var(--gold-light); box-shadow: inset 0 0 0 4px var(--maroon), inset 0 0 0 5.500px var(--gold);
+}
+.route__mark svg { width: 34px; height: 34px; }
+.route__stop p { display: grid; line-height: 1.300; }
+.route__stop strong { font: 400 clamp(2.300rem, 1.500rem + 2.600vw, 4rem)/1.100 var(--display); color: var(--crimson); }
+.route__stop p span { font-size: 1.080em; font-weight: 500; text-wrap: balance; }
+/* Dashed gold track between the stops */
+.route__stop + .route__stop::before {
+  content: ''; position: absolute; left: 33px; bottom: 50%; height: calc(100% + 26px); border-left: 2px dashed var(--gold);
+}
+@media (min-width: 900px) {
+  .route { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .route__stop { flex-direction: column; text-align: center; gap: 18px; padding: 0 16px; }
+  .route__mark { width: 84px; height: 84px; }
+  .route__mark svg { width: 42px; height: 42px; }
+  .route__stop + .route__stop::before {
+    left: calc(-50% + 58px); right: calc(50% + 58px); bottom: auto; top: 41px; height: 0; border-left: 0; border-top: 2px dashed var(--gold);
+  }
+}
+
+.travel-list { display: grid; gap: 8px; padding: 16px 0; border-block: 1px solid var(--gold); }
+.travel-list li { display: flex; align-items: center; gap: 12px; line-height: 1.350; }
+.travel-list svg { width: 26px; height: 26px; flex: none; color: var(--crimson); }
+
+/* Dark sections get a warm glow over the silk */
+.hero { background: radial-gradient(90% 80% at 12% 0%, rgb(160 0 0 / .5), transparent 70%), radial-gradient(70% 60% at 45% 100%, rgb(214 160 60 / .2), transparent 70%), var(--silk); }
+
+.promise { background: #f8ecdc; padding-top: clamp(8.500rem, 14vw, 13.500rem); padding-bottom: clamp(11rem, 19vw, 18rem); }
+.promise .heading { padding: 0; }
+
+.rooms { background: var(--ivory); }
+.rooms .scene--follow::after { content: ''; position: absolute; inset: 0; background: rgb(255 240 214 / .42); }
+
+.details { position: relative; padding-bottom: clamp(190px, 23vw, 370px); }
+
+.name { background: var(--maroon); padding-bottom: clamp(9rem, 13vw, 13rem); }
+
+@media (min-width: 900px) {
+  /* --lift pulls the lanterns up, so they always hang clear of the heading */
+  .is-live .walk__panel {
+    --lift: 90px;
+    justify-content: flex-end; padding-bottom: 7svh;
+    background: var(--maroon) url('/src/assets/img/scene-lanterns-900.webp') 50% calc(-1 * var(--lift)) / max(100%, 40vw) calc(100% + var(--lift)) no-repeat;
+  }
+}
+@media (min-width: 900px) and (max-height: 840px) { .is-live .walk__panel { --lift: 170px; padding-bottom: 32px; } }
+/* Short laptop screens: the steps need the whole panel, so no lanterns */
+@media (min-width: 900px) and (max-height: 740px) { .is-live .walk__panel { background: var(--silk); } }
